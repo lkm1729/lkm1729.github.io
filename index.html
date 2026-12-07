@@ -26,7 +26,7 @@
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=22" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 </head>
 <body>
@@ -60,7 +60,7 @@
 
     <!-- Hero 首屏 -->
     <section class="hero">
-      <div class="avatar" id="avatar"></div>
+      <div class="avatar" id="avatar" role="button" tabindex="0" aria-label="点击放大查看头像"></div>
       <h1 class="hero-name" id="heroName"></h1>
       <p class="hero-tagline" id="heroTagline"></p>
       <p class="hero-role fx-text fx-accent" id="heroRole"></p>
@@ -117,8 +117,17 @@
   <footer class="footer">
     <blockquote class="footer-quote" id="footerQuote"></blockquote>
     <p>© <span id="year"></span> <span id="footerName"></span> · Built with HTML, CSS & JS</p>
-    <p class="credit">此网页由DeepSeek-V4-Flash-0731模型协助开发</p>
+    <p class="credit">此网页由DeepSeek-V4.1-Flash-1017模型协助开发</p>
   </footer>
+
+  <!-- 头像灯箱（点击头像放大查看） -->
+  <div class="avatar-lightbox" id="avatarLightbox" hidden>
+    <div class="avatar-lightbox-backdrop" data-close></div>
+    <figure class="avatar-lightbox-box" role="dialog" aria-modal="true" aria-label="头像大图">
+      <img id="avatarLightboxImg" alt="" />
+      <button class="avatar-lightbox-close" type="button" aria-label="关闭" title="关闭（Esc）" data-close>×</button>
+    </figure>
+  </div>
 
   <!-- 回到顶部 -->
   <button class="back-to-top" id="backToTop" aria-label="回到顶部" title="回到顶部">
@@ -126,7 +135,7 @@
   </button>
 
   <!-- 内容数据文件：所有文字都在 data.js 里修改 -->
-  <script src="data.js?v=20"></script>
+  <script src="data.js?v=22"></script>
   <script>
     const D = siteData;
 
@@ -181,7 +190,7 @@
       const details = (e.details || []).map((d) => '<li>' + esc(d) + '</li>').join('');
       eduCard.innerHTML +=
         '<div class="edu-head">' +
-          '<div><h3>' + esc(e.school) + '</h3><p class="edu-degree">' + esc(e.degree) + '</p></div>' +
+          '<div><h3 class="fx-text fx-body">' + esc(e.school) + '</h3><p class="edu-degree">' + esc(e.degree) + '</p></div>' +
           '<div class="edu-meta"><span class="badge">' + esc(e.period) + '</span><span class="badge">📍 ' + esc(e.location) + '</span></div>' +
         '</div>' +
         '<ul class="detail-list">' + details + '</ul>';
@@ -347,7 +356,7 @@
     (function () {
       if (!('IntersectionObserver' in window)) return;
       const targets = document.querySelectorAll(
-        '.section-title, .about-text, .stats, .edu-card, .tl-item, .project-card, .skill-group, .languages, .cert-grid, .contact-note, .contact-links'
+        '.section-title, .about-text, .stats, .edu-card, .tl-item, .skill-group, .languages, .cert-grid, .contact-note, .contact-links'
       );
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
@@ -365,6 +374,25 @@
         el.classList.add('reveal');
         io.observe(el);
       });
+    })();
+
+    // ---------- 项目卡错峰入场（整组进入视口后依次浮现）----------
+    (function () {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid || !('IntersectionObserver' in window)) return;
+      grid.classList.add('anim-ready');
+      grid.querySelectorAll('.project-card').forEach((card, i) => {
+        card.style.setProperty('--i', String(i));
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            grid.classList.add('in');
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+      io.observe(grid);
     })();
 
     // ---------- 导航滚动高亮（scrollspy）----------
@@ -431,6 +459,97 @@
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+    })();
+
+    // ---------- 头像：随光标轻微倾斜（浮动与阴影由 CSS 负责）----------
+    (function () {
+      const av = document.getElementById('avatar');
+      if (!av || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      av.addEventListener('pointermove', (e) => {
+        const r = av.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        av.style.setProperty('--av-x', (-dy * 10).toFixed(2) + 'deg');
+        av.style.setProperty('--av-y', (dx * 12).toFixed(2) + 'deg');
+      });
+      av.addEventListener('pointerleave', () => {
+        av.style.setProperty('--av-x', '0deg');
+        av.style.setProperty('--av-y', '0deg');
+      });
+    })();
+
+    // ---------- 液态玻璃：跟随光标的镜面高光 ----------
+    (function () {
+      const sel = '.stat, .edu-card, .tl-card, .project-card, .skill-group, .cert-item';
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      let raf = 0, target = null, x = 0, y = 0;
+      const paint = () => {
+        raf = 0;
+        if (!target) return;
+        const r = target.getBoundingClientRect();
+        target.style.setProperty('--gx', (((x - r.left) / r.width) * 100).toFixed(2) + '%');
+        target.style.setProperty('--gy', (((y - r.top) / r.height) * 100).toFixed(2) + '%');
+      };
+      document.addEventListener('pointermove', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest(sel) : null;
+        if (!el) { target = null; return; }
+        target = el; x = e.clientX; y = e.clientY;
+        if (!raf) raf = requestAnimationFrame(paint);
+      }, { passive: true });
+    })();
+
+    // ---------- 导航磁吸：光标靠近时轻微吸附 ----------
+    (function () {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const strength = 0.22;
+      document.querySelectorAll('.nav-brand, .nav-links a').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          const mx = e.clientX - (r.left + r.width / 2);
+          const my = e.clientY - (r.top + r.height / 2);
+          el.style.transform =
+            'translate(' + (mx * strength).toFixed(2) + 'px,' + (my * strength).toFixed(2) + 'px)';
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+      });
+    })();
+
+    // ---------- 头像点击放大（灯箱）----------
+    (function () {
+      const av = document.getElementById('avatar');
+      const box = document.getElementById('avatarLightbox');
+      const img = document.getElementById('avatarLightboxImg');
+      const closeBtn = box ? box.querySelector('.avatar-lightbox-close') : null;
+      if (!av || !box || !img || !D.avatar) return;
+      let lastFocus = null;
+      const open = () => {
+        img.src = D.avatar;
+        img.alt = D.name;
+        lastFocus = document.activeElement;
+        box.hidden = false;
+        document.body.classList.add('lightbox-open');
+        requestAnimationFrame(() => box.classList.add('show'));
+        if (closeBtn) closeBtn.focus();
+      };
+      const close = () => {
+        box.classList.remove('show');
+        document.body.classList.remove('lightbox-open');
+        window.setTimeout(() => { box.hidden = true; }, 280);
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      };
+      av.addEventListener('click', open);
+      av.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+      box.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close]')) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !box.hidden) close();
+      });
     })();
   </script>
 </body>

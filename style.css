@@ -1,12 +1,11 @@
 /* ============================================================
-   Davis Lau — Personal Website
-   简洁现代风格：白底、深灰文字、靛蓝强调色
-   支持：亮色 / 暗色主题 + 克制的滚动动效
-   ============================================================ */
+   Davis Lau 鈥?Personal Website
+   绠€娲佺幇浠ｉ鏍硷細鐧藉簳銆佹繁鐏版枃瀛椼€侀潧钃濆己璋冭壊
+   鏀寔锛氫寒鑹?/ 鏆楄壊涓婚 + 鍏嬪埗鐨勬粴鍔ㄥ姩鏁?   ============================================================ */
 
-/* ---------- 本地字体（assets/fonts/，离线可用）---------- */
+/* ---------- 鏈湴瀛椾綋锛坅ssets/fonts/锛岀绾垮彲鐢級---------- */
 
-/* Google Sans Flex：英文/数字，可变字重 100–900 */
+/* Google Sans Flex锛氳嫳鏂?鏁板瓧锛屽彲鍙樺瓧閲?100鈥?00 */
 @font-face {
   font-family: "Google Sans Flex";
   src: url("assets/fonts/GoogleSansFlex-Variable.woff2") format("woff2");
@@ -14,7 +13,7 @@
   font-display: swap;
 }
 
-/* MiSans：中文正文 */
+/* MiSans锛氫腑鏂囨鏂?*/
 @font-face {
   font-family: "MiSans";
   src: url("assets/fonts/MiSans-Regular.woff2") format("woff2");
@@ -22,7 +21,7 @@
   font-display: swap;
 }
 
-/* MiSans：中文强调（半粗） */
+/* MiSans锛氫腑鏂囧己璋冿紙鍗婄矖锛?*/
 @font-face {
   font-family: "MiSans";
   src: url("assets/fonts/MiSans-Semibold.woff2") format("woff2");
@@ -30,7 +29,7 @@
   font-display: swap;
 }
 
-/* ---------- 主题变量（亮色为默认） ---------- */
+/* ---------- 涓婚鍙橀噺锛堜寒鑹蹭负榛樿锛?---------- */
 :root {
   --bg: #ffffff;
   --bg-soft: #f6f8fb;
@@ -39,9 +38,9 @@
   --text-muted: #6b7280;
   --accent: #3b5bdb;
   --accent-dark: #2f49b8;
-  --accent-soft: #8fa4ef;   /* fx-text：渐变的「较浅颜色」 */
-  --fx-trail: #1e3a8a;      /* fx-title：深蓝色拖尾 */
-  --fx-sheen: rgba(255, 255, 255, 0.70);  /* fx-text：白光强度（浅色底） */
+  --accent-soft: #8fa4ef;   /* fx-text锛氭笎鍙樼殑銆岃緝娴呴鑹层€?*/
+  --fx-trail: #1e3a8a;      /* fx-title锛氭繁钃濊壊鎷栧熬 */
+  --fx-sheen: rgba(255, 255, 255, 0.70);  /* fx-text锛氱櫧鍏夊己搴︼紙娴呰壊搴曪級 */
   --border: #e5e9f0;
   --nav-bg: rgba(255, 255, 255, 0.85);
   --badge-bg: #eef1fb;
@@ -53,7 +52,7 @@
     "Microsoft YaHei", sans-serif;
 }
 
-/* ---------- 暗色主题 ---------- */
+/* ---------- 鏆楄壊涓婚 ---------- */
 :root[data-theme="dark"] {
   --bg: #0f1117;
   --bg-soft: #171a23;
@@ -64,7 +63,7 @@
   --accent-dark: #8aa4f8;
   --accent-soft: #c3cfff;
   --fx-trail: #8fb0ff;
-  --fx-sheen: rgba(255, 255, 255, 0.95);  /* 深色底需要更亮的白光 */
+  --fx-sheen: rgba(255, 255, 255, 0.95);  /* 娣辫壊搴曢渶瑕佹洿浜殑鐧藉厜 */
   --border: #2b3140;
   --nav-bg: rgba(15, 17, 23, 0.85);
   --badge-bg: rgba(109, 141, 245, 0.15);
@@ -76,7 +75,7 @@
 
 html { scroll-behavior: smooth; }
 
-/* ---------- 顶部阅读进度条 ---------- */
+/* ---------- 椤堕儴闃呰杩涘害鏉?---------- */
 .scroll-progress {
   position: fixed;
   top: 0; left: 0;
@@ -87,7 +86,7 @@ html { scroll-behavior: smooth; }
   transition: width 0.1s linear;
 }
 
-/* ---------- 导航滚动状态 ---------- */
+/* ---------- 瀵艰埅婊氬姩鐘舵€?---------- */
 .nav.scrolled { box-shadow: var(--shadow); }
 
 body {
@@ -104,7 +103,7 @@ body {
   color: inherit;
 }
 
-/* ---------- 顶部导航 ---------- */
+/* ---------- 椤堕儴瀵艰埅 ---------- */
 .nav {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -130,6 +129,8 @@ body {
   text-decoration: none;
   font-size: 17px;
   letter-spacing: 0.2px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
+  will-change: transform;
 }
 
 .nav-links {
@@ -142,18 +143,19 @@ body {
   color: var(--text-muted);
   text-decoration: none;
   font-size: 15px;
-  transition: color 0.2s;
+  transition: color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .nav-links a:hover { color: var(--accent); }
 
-/* 当前板块高亮 */
+/* 褰撳墠鏉垮潡楂樹寒 */
 .nav-links a.active {
   color: var(--accent);
   font-weight: 600;
 }
 
-/* 主题切换按钮 */
+/* 涓婚鍒囨崲鎸夐挳 */
 .theme-toggle {
   margin-left: 20px;
   width: 38px;
@@ -185,13 +187,13 @@ body {
   stroke-linejoin: round;
 }
 
-/* 亮色模式显示月亮（点击进入暗色），暗色模式显示太阳 */
+/* 浜壊妯″紡鏄剧ず鏈堜寒锛堢偣鍑昏繘鍏ユ殫鑹诧級锛屾殫鑹叉ā寮忔樉绀哄お闃?*/
 .theme-toggle .icon-moon { display: block; }
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 
-/* 汉堡按钮（桌面隐藏，移动端显示） */
+/* 姹夊牎鎸夐挳锛堟闈㈤殣钘忥紝绉诲姩绔樉绀猴級 */
 .nav-toggle {
   display: none;
   margin-left: 10px;
@@ -218,7 +220,7 @@ body {
   stroke-linecap: round;
 }
 
-/* ---------- Hero 首屏 ---------- */
+/* ---------- Hero 棣栧睆 ---------- */
 .hero {
   max-width: 960px;
   margin: 0 auto;
@@ -244,18 +246,43 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
+  cursor: pointer;
   box-shadow: 0 6px 20px rgba(59, 91, 219, 0.3);
-  animation: breathe 4s ease-in-out infinite;
+  transform: translateY(0) scale(1)
+             perspective(620px) rotateX(var(--av-x, 0deg)) rotateY(var(--av-y, 0deg));
+  transition: transform 0.4s cubic-bezier(0.22, 0.9, 0.24, 1.12),
+              box-shadow 0.4s ease, filter 0.4s ease;
+  animation: avatar-breathe 5s ease-in-out infinite;
+  will-change: transform;
 }
 
-/* 头像呼吸光环 */
-@keyframes breathe {
-  0%, 100% { box-shadow: 0 6px 20px rgba(59, 91, 219, 0.25); }
-  50% { box-shadow: 0 6px 34px rgba(59, 91, 219, 0.55); }
+/* 澶村儚寰呮満鍛煎惛锛氱敤 drop-shadow锛岄伩鍏嶄笌 hover 鐨?box-shadow 浜掔浉瑕嗙洊 */
+@keyframes avatar-breathe {
+  0%, 100% { filter: drop-shadow(0 5px 14px rgba(59, 91, 219, 0.22)); }
+  50% { filter: drop-shadow(0 10px 26px rgba(59, 91, 219, 0.45)); }
 }
 
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
+/* 鎮仠锛氫笂娴?+ 鏀惧ぇ + 鍙屽眰鍏夋檿 + 鍔犳繁鎶曞奖 */
+.avatar:hover {
+  transform: translateY(-9px) scale(1.045)
+             perspective(620px) rotateX(var(--av-x, 0deg)) rotateY(var(--av-y, 0deg));
+  box-shadow: 0 22px 42px rgba(59, 91, 219, 0.38),
+              0 8px 18px rgba(31, 41, 51, 0.12),
+              0 0 0 5px rgba(109, 141, 245, 0.16),
+              0 0 0 12px rgba(109, 141, 245, 0.07);
+  filter: drop-shadow(0 14px 30px rgba(59, 91, 219, 0.35));
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  pointer-events: none;
+}
 
 .hero-name {
   font-size: clamp(2.2rem, 6vw, 3.4rem);
@@ -285,7 +312,7 @@ body {
   font-size: 15px;
 }
 
-/* 求职状态徽章 */
+/* 姹傝亴鐘舵€佸窘绔?*/
 .hero-badge {
   display: inline-block;
   margin-top: 16px;
@@ -306,7 +333,7 @@ body {
   flex-wrap: wrap;
 }
 
-/* ---------- 按钮 ---------- */
+/* ---------- 鎸夐挳 ---------- */
 .btn {
   display: inline-block;
   padding: 12px 26px;
@@ -325,7 +352,7 @@ body {
 
 .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
 
-/* 按下反馈 */
+/* 鎸変笅鍙嶉 */
 .btn:active { transform: translateY(1px) scale(0.98); }
 
 .btn-ghost {
@@ -338,7 +365,7 @@ body {
 
 .btn-sm { padding: 8px 18px; font-size: 14px; margin-top: 14px; }
 
-/* 联系方式链接：胶囊按钮 */
+/* 鑱旂郴鏂瑰紡閾炬帴锛氳兌鍥婃寜閽?*/
 .btn-contact {
   margin: 6px;
   padding: 12px 24px;
@@ -354,7 +381,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* 暗色模式：亮蓝底 + 亮蓝白文字，保证高对比度易读 */
+/* 鏆楄壊妯″紡锛氫寒钃濆簳 + 浜摑鐧芥枃瀛楋紝淇濊瘉楂樺姣斿害鏄撹 */
 :root[data-theme="dark"] .btn-contact {
   background: rgba(109, 141, 245, 0.18);
   border-color: rgba(109, 141, 245, 0.55);
@@ -368,7 +395,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* ---------- 回到顶部 ---------- */
+/* ---------- 鍥炲埌椤堕儴 ---------- */
 .back-to-top {
   position: fixed;
   right: 24px;
@@ -409,7 +436,7 @@ body {
   stroke-linejoin: round;
 }
 
-/* ---------- 板块通用 ---------- */
+/* ---------- 鏉垮潡閫氱敤 ---------- */
 .section {
   max-width: 960px;
   margin: 0 auto;
@@ -426,7 +453,7 @@ body {
   gap: 12px;
 }
 
-/* 板块编号 */
+/* 鏉垮潡缂栧彿 */
 .section-num {
   color: var(--accent);
   font-size: 1rem;
@@ -465,14 +492,14 @@ body {
   padding: 26px 28px;
 }
 
-/* 与 Experience 卡片一致的浮动效果 */
+/* 涓?Experience 鍗＄墖涓€鑷寸殑娴姩鏁堟灉 */
 .edu-card:hover {
   box-shadow: var(--shadow-hover);
   transform: translateY(-2px) !important;
   transition: box-shadow 0.25s, transform 0.25s !important;
 }
 
-/* ---------- 数据亮点统计条 ---------- */
+/* ---------- 鏁版嵁浜偣缁熻鏉?---------- */
 .stats {
   margin-top: 30px;
   display: grid;
@@ -543,7 +570,7 @@ body {
   margin-bottom: 8px;
 }
 
-/* ---------- 经历时间线 ---------- */
+/* ---------- 缁忓巻鏃堕棿绾?---------- */
 .timeline {
   position: relative;
   padding-left: 28px;
@@ -597,12 +624,28 @@ body {
 
 .tl-company { color: var(--accent); font-weight: 600; font-size: 14.5px; margin-top: 2px; }
 
-/* ---------- 项目卡片 ---------- */
+/* ---------- 椤圭洰鍗＄墖 ---------- */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
-  align-items: start; /* 卡片按自身内容高度排列，避免被拉伸留白 */
+  align-items: start; /* 鍗＄墖鎸夎嚜韬唴瀹归珮搴︽帓鍒楋紝閬垮厤琚媺浼哥暀鐧?*/
+}
+
+/* 椤圭洰鍗￠敊宄板叆鍦猴細鏁寸粍杩涘叆瑙嗗彛鍚庝緷娆℃诞鐜帮紙index.html 璐熻矗鍔?.anim-ready / .in 涓?--i锛?*/
+.projects-grid.anim-ready:not(.in) > .project-card {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+}
+
+.projects-grid.anim-ready.in > .project-card {
+  animation: card-cascade 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+@keyframes card-cascade {
+  from { opacity: 0; transform: translateY(26px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .project-card {
@@ -622,7 +665,7 @@ body {
   transform: translateY(-3px);
 }
 
-/* 可点击的项目卡片：悬停时边框高亮 */
+/* 鍙偣鍑荤殑椤圭洰鍗＄墖锛氭偓鍋滄椂杈规楂樹寒 */
 .project-card-link:hover { border-color: var(--accent); }
 
 .project-card h3 {
@@ -637,7 +680,7 @@ body {
   margin-top: 6px;
 }
 
-/* 技术栈彩色标签 */
+/* 鎶€鏈爤褰╄壊鏍囩 */
 .lang-tag {
   display: inline-block;
   margin-left: 8px;
@@ -660,7 +703,7 @@ body {
   flex: 1;
 }
 
-/* 卡片内的 GitHub 跳转提示 */
+/* 鍗＄墖鍐呯殑 GitHub 璺宠浆鎻愮ず */
 .card-cta {
   margin-top: 14px;
   color: var(--accent);
@@ -671,7 +714,7 @@ body {
 
 .project-card-link:hover .card-cta { transform: translateX(3px); }
 
-/* 项目详情列表（小圆点） */
+/* 椤圭洰璇︽儏鍒楄〃锛堝皬鍦嗙偣锛?*/
 .project-details {
   margin-top: 12px;
   padding-left: 18px;
@@ -697,7 +740,7 @@ body {
   background: var(--accent);
 }
 
-/* ---------- 技能 ---------- */
+/* ---------- 鎶€鑳?---------- */
 .skill-group { margin-bottom: 26px; }
 
 .skill-group h3 {
@@ -732,10 +775,10 @@ body {
 
 .lang-label { color: var(--text-muted); font-size: 14.5px; margin-right: 8px; }
 
-/* ---------- 联系 ---------- */
+/* ---------- 鑱旂郴 ---------- */
 .contact-note { color: var(--text-muted); margin-bottom: 20px; }
 
-/* ---------- 证书 ---------- */
+/* ---------- 璇佷功 ---------- */
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -777,7 +820,7 @@ body {
   justify-content: center;
 }
 
-/* ---------- 页脚 ---------- */
+/* ---------- 椤佃剼 ---------- */
 .footer {
   border-top: 1px solid var(--border);
   padding: 40px 24px;
@@ -803,7 +846,7 @@ body {
   color: var(--accent);
 }
 
-/* 页脚鸣谢（黑色粗体小字，暗色模式自动适配） */
+/* 椤佃剼楦ｈ阿锛堥粦鑹茬矖浣撳皬瀛楋紝鏆楄壊妯″紡鑷姩閫傞厤锛?*/
 .credit {
   margin-top: 8px;
   font-size: 12.5px;
@@ -813,14 +856,9 @@ body {
 }
 
 /* ============================================================
-   文字动效 A：循环渐变色 + 白光流动（.fx-text）
-   - 颜色：本身颜色 → 较浅颜色 → 本身颜色，无缝循环
-   - 白光：一道细亮带始终由左向右掠过
-   做法：用 @property 注册两个可被动画的变量，
-   让 background-image 里的渐变参数逐帧变化，
-   这样两个动画互不冲突，各自独立循环。
-   不支持 @property 的浏览器会退化为静止单色，不影响阅读。
-   ============================================================ */
+   鏂囧瓧鍔ㄦ晥 A锛氬惊鐜笎鍙樿壊 + 鐧藉厜娴佸姩锛?fx-text锛?   - 棰滆壊锛氭湰韬鑹?鈫?杈冩祬棰滆壊 鈫?鏈韩棰滆壊锛屾棤缂濆惊鐜?   - 鐧藉厜锛氫竴閬撶粏浜甫濮嬬粓鐢卞乏鍚戝彸鎺犺繃
+   鍋氭硶锛氱敤 @property 娉ㄥ唽涓や釜鍙鍔ㄧ敾鐨勫彉閲忥紝
+   璁?background-image 閲岀殑娓愬彉鍙傛暟閫愬抚鍙樺寲锛?   杩欐牱涓や釜鍔ㄧ敾浜掍笉鍐茬獊锛屽悇鑷嫭绔嬪惊鐜€?   涓嶆敮鎸?@property 鐨勬祻瑙堝櫒浼氶€€鍖栦负闈欐鍗曡壊锛屼笉褰卞搷闃呰銆?   ============================================================ */
 
 @property --fx-tint {
   syntax: "<color>";
@@ -835,12 +873,11 @@ body {
 }
 
 .fx-text {
-  --fx-base: var(--accent);        /* 默认：强调色 */
-  --fx-tint: var(--fx-base);       /* 动画中间值，先与底色一致 */
+  --fx-base: var(--accent);        /* 榛樿锛氬己璋冭壊 */
+  --fx-tint: var(--fx-base);       /* 鍔ㄧ敾涓棿鍊硷紝鍏堜笌搴曡壊涓€鑷?*/
   --fx-sweep: -25%;
 
-  /* 用 90deg：渐变轴线长度正好等于元素宽度，百分比才是「整行」
-     （斜角渐变时轴线只有 127px，光带扫不满长文本） */
+  /* 鐢?90deg锛氭笎鍙樿酱绾块暱搴︽濂界瓑浜庡厓绱犲搴︼紝鐧惧垎姣旀墠鏄€屾暣琛屻€?     锛堟枩瑙掓笎鍙樻椂杞寸嚎鍙湁 127px锛屽厜甯︽壂涓嶆弧闀挎枃鏈級 */
   background-image:
     linear-gradient(
       90deg,
@@ -858,7 +895,7 @@ body {
   background-size: 100% 100%, 100% 100%;
 }
 
-/* 只有真正支持文字裁剪时才把文字变透明（否则会整段消失） */
+/* 鍙湁鐪熸鏀寔鏂囧瓧瑁佸壀鏃舵墠鎶婃枃瀛楀彉閫忔槑锛堝惁鍒欎細鏁存娑堝け锛?*/
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .fx-text {
     -webkit-background-clip: text;
@@ -872,26 +909,26 @@ body {
   }
 }
 
-/* 正文深色文字（经历 / 项目 / 证书标题） */
+/* 姝ｆ枃娣辫壊鏂囧瓧锛堢粡鍘?/ 椤圭洰 / 璇佷功鏍囬锛?*/
 .fx-body { --fx-base: var(--text); }
 
-/* 强调色文字（Hero 角色、状态徽章、数据板数字） */
+/* 寮鸿皟鑹叉枃瀛楋紙Hero 瑙掕壊銆佺姸鎬佸窘绔犮€佹暟鎹澘鏁板瓧锛?*/
 .fx-accent { --fx-base: var(--accent); }
 
-/* 白光由左向右循环流动 */
+/* 鐧藉厜鐢卞乏鍚戝彸寰幆娴佸姩 */
 @keyframes fx-sweep-run {
   0%   { --fx-sweep: -25%; }
   100% { --fx-sweep: 125%; }
 }
 
-/* 颜色：本色 → 浅色 → 本色 */
+/* 棰滆壊锛氭湰鑹?鈫?娴呰壊 鈫?鏈壊 */
 @keyframes fx-tint-loop {
   0%,
   100% { --fx-tint: var(--fx-base); }
   50%  { --fx-tint: color-mix(in srgb, var(--fx-base) 42%, white); }
 }
 
-/* 暗色模式：往白里混合会过曝，改成提亮 */
+/* 鏆楄壊妯″紡锛氬線鐧介噷娣峰悎浼氳繃鏇濓紝鏀规垚鎻愪寒 */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   :root[data-theme="dark"] .fx-text {
     animation:
@@ -907,12 +944,7 @@ body {
 }
 
 /* ============================================================
-   文字动效 B：大标题的深蓝色拖尾描边（.fx-title）
-   - 一道细的深蓝色光带沿长方形顺时针循环跑动
-   - 标题右侧配一个对应图标
-   做法：conic-gradient 画一道带衰减的弧，用 mask 裁成 1.5px 边框，
-   再让渐变角度旋转。
-   ============================================================ */
+   鏂囧瓧鍔ㄦ晥 B锛氬ぇ鏍囬鐨勬繁钃濊壊鎷栧熬鎻忚竟锛?fx-title锛?   - 涓€閬撶粏鐨勬繁钃濊壊鍏夊甫娌块暱鏂瑰舰椤烘椂閽堝惊鐜窇鍔?   - 鏍囬鍙充晶閰嶄竴涓搴斿浘鏍?   鍋氭硶锛歝onic-gradient 鐢讳竴閬撳甫琛板噺鐨勫姬锛岀敤 mask 瑁佹垚 1.5px 杈规锛?   鍐嶈娓愬彉瑙掑害鏃嬭浆銆?   ============================================================ */
 
 @property --fx-angle {
   syntax: "<angle>";
@@ -935,7 +967,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.5px;              /* 描边粗细 = 光带粗细 */
+  padding: 1.5px;              /* 鎻忚竟绮楃粏 = 鍏夊甫绮楃粏 */
   background: conic-gradient(
     from var(--fx-angle),
     transparent 0deg 218deg,
@@ -956,7 +988,7 @@ body {
   pointer-events: none;
 }
 
-/* 顺时针绕行 */
+/* 椤烘椂閽堢粫琛?*/
 @keyframes fx-orbit {
   from { --fx-angle: 0deg; }
   to   { --fx-angle: 360deg; }
@@ -972,15 +1004,22 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.9;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
-/* 标题编号在描边框内时略微收紧 */
+/* 鎮仠鏍囬鏃跺浘鏍囪交杞绘澶达紝浣滀负涓€涓皬褰╄泲 */
+.fx-title:hover .fx-title-icon {
+  transform: rotate(-9deg) scale(1.14);
+  opacity: 1;
+}
+
+/* 鏍囬缂栧彿鍦ㄦ弿杈规鍐呮椂鐣ュ井鏀剁揣 */
 .fx-title .section-num {
   font-size: 0.95rem;
   margin-right: 0;
 }
 
-/* ---------- 克制的滚动淡入 ---------- */
+/* ---------- 鍏嬪埗鐨勬粴鍔ㄦ贰鍏?---------- */
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -993,7 +1032,7 @@ body {
   transform: none;
 }
 
-/* ---------- 尊重"减弱动态效果"系统设置 ---------- */
+/* ---------- 灏婇噸"鍑忓急鍔ㄦ€佹晥鏋?绯荤粺璁剧疆 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero { animation: none; }
@@ -1005,12 +1044,12 @@ body {
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* ---------- 响应式：手机 ---------- */
+/* ---------- 鍝嶅簲寮忥細鎵嬫満 ---------- */
 @media (max-width: 640px) {
   .nav-inner { padding: 12px 16px; }
   .theme-toggle { margin-left: 10px; width: 34px; height: 34px; }
 
-  /* 汉堡菜单：链接折叠为下拉面板 */
+  /* 姹夊牎鑿滃崟锛氶摼鎺ユ姌鍙犱负涓嬫媺闈㈡澘 */
   .nav-toggle { display: inline-flex; }
   .nav-links {
     position: fixed;
@@ -1040,5 +1079,225 @@ body {
   .section { padding: 56px 20px; }
   .edu-head, .tl-head { flex-direction: column; }
   .projects-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ============================================================
+   娑叉€佺幓鐠冩潗璐紙Liquid Glass锛?   - 鍗婇€忔槑娓愬彉濉厖 + 鑳屾櫙妯＄硦 + 鍐呴珮鍏?+ 鏌斿拰鎶曞奖
+   - 鎸囬拡绉诲姩鏃堕暅闈㈤珮鍏夎窡闅忓厜鏍囷紙index.html 鍐欏叆 --gx / --gy锛?   ============================================================ */
+:root {
+  --glass-fill: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(228, 236, 252, 0.68) 46%,
+    rgba(247, 250, 255, 0.80) 100%);
+  --glass-line: rgba(59, 91, 219, 0.13);
+  --glass-line-hover: rgba(59, 91, 219, 0.42);
+  --glass-glow: rgba(255, 255, 255, 0.88);
+  --glass-inner:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 26px rgba(255, 255, 255, 0.30);
+  --glass-shadow: 0 10px 30px rgba(31, 41, 51, 0.10);
+  --glass-shadow-hover: 0 22px 48px rgba(31, 41, 51, 0.16);
+  /* 缁嗗井鍣偣绾圭悊锛氳鐜荤拑鏈夌湡瀹炵殑棰楃矑鎰燂紙浜壊锛?*/
+  --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  --glass-fill: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.105) 0%,
+    rgba(255, 255, 255, 0.030) 46%,
+    rgba(255, 255, 255, 0.070) 100%);
+  --glass-line: rgba(255, 255, 255, 0.16);
+  --glass-line-hover: rgba(109, 141, 245, 0.55);
+  --glass-glow: rgba(255, 255, 255, 0.20);
+  --glass-inner:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 26px rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --glass-shadow-hover: 0 20px 46px rgba(0, 0, 0, 0.60);
+  /* 鏆楄壊涓嬪櫔鐐规敹鏁涗竴鐐癸紝閬垮厤鍍忕伆灏?*/
+  --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* 鑳屾櫙鏋佸厜锛氱粰鐜荤拑涓€灞傚彲琚姌灏勭殑搴曡壊锛堜寒 / 鏆楀垎鍒皟寮哄害锛?*/
+body {
+  background-image:
+    radial-gradient(1100px 560px at 82% -8%, rgba(109, 141, 245, 0.10), transparent 62%),
+    radial-gradient(820px 480px at 2% 32%, rgba(143, 164, 239, 0.08), transparent 62%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(1100px 560px at 82% -8%, rgba(109, 141, 245, 0.16), transparent 62%),
+    radial-gradient(820px 480px at 2% 32%, rgba(143, 164, 239, 0.10), transparent 62%);
+}
+
+/* 鍏釜鏉垮潡鐨勬柟鍧楃粺涓€鎹㈡垚鐜荤拑鏉愯川 */
+.stat,
+.edu-card,
+.tl-card,
+.project-card,
+.skill-group,
+.cert-item {
+  position: relative;
+  background-color: transparent;
+  background-image:
+    var(--glass-noise),
+    radial-gradient(150% 130% at var(--gx, 26%) var(--gy, -32%),
+      var(--glass-glow) 0%, rgba(255, 255, 255, 0) 58%),
+    var(--glass-fill);
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-size: 160px 160px, auto, auto;
+  background-blend-mode: soft-light, normal, normal;
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* 澶у潡鍗＄墖鎵嶅姞鑳屾櫙妯＄硦锛涜瘉涔︽暟閲忓锛岀敤鍚岃壊娓愬彉鍗冲彲锛岀渷鎬ц兘 */
+.stat,
+.edu-card,
+.tl-card,
+.project-card,
+.skill-group {
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+}
+
+/* 鎶€鑳界粍浠庣函鏂囨湰鍙樻垚涓€鍧楃幓鐠冮潰鏉?*/
+.skill-group {
+  padding: 20px 22px 6px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+/* 鎮仠锛氳交寰笂娴?+ 鐜荤拑杈圭紭鐐逛寒 */
+.stat:hover,
+.edu-card:hover,
+.tl-card:hover,
+.project-card:hover,
+.skill-group:hover,
+.cert-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow-hover), var(--glass-inner);
+  border-color: var(--glass-line-hover);
+}
+
+/* 鎶€鑳借兌鍥婁篃鎹㈡垚纾ㄧ爞鐜荤拑 */
+.chip {
+  background: var(--glass-fill);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+:root[data-theme="dark"] .chip {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 閿洏鍙揪鎬?*/
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- 澶村儚鐏锛堢偣鍑诲ご鍍忔斁澶э級 ---------- */
+body.lightbox-open { overflow: hidden; }
+
+.avatar-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.avatar-lightbox[hidden] { display: none; }
+
+.avatar-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 24, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.avatar-lightbox-box {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.82) translateY(12px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  background: #0f1117;
+}
+
+.avatar-lightbox-box img {
+  display: block;
+  width: min(72vw, 520px);
+  height: auto;
+}
+
+.avatar-lightbox.show .avatar-lightbox-backdrop { opacity: 1; }
+.avatar-lightbox.show .avatar-lightbox-box { opacity: 1; transform: none; }
+
+.avatar-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 17, 23, 0.55);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.25s ease;
+}
+
+.avatar-lightbox-close:hover {
+  background: rgba(59, 91, 219, 0.85);
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar { animation: none !important; }
+  .avatar,
+  .stat, .edu-card, .tl-card, .project-card, .skill-group, .cert-item {
+    transition: none !important;
+  }
+  .avatar:hover,
+  .stat:hover, .edu-card:hover, .tl-card:hover, .project-card:hover,
+  .skill-group:hover, .cert-item:hover {
+    transform: none !important;
+  }
+  .projects-grid.anim-ready > .project-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .avatar-lightbox-backdrop,
+  .avatar-lightbox-box { transition: none !important; }
+  .avatar-lightbox-box { opacity: 1 !important; transform: none !important; }
+  body { background-attachment: scroll; }
 }
