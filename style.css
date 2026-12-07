@@ -39,6 +39,9 @@
   --text-muted: #6b7280;
   --accent: #3b5bdb;
   --accent-dark: #2f49b8;
+  --accent-soft: #8fa4ef;   /* fx-text：渐变的「较浅颜色」 */
+  --fx-trail: #1e3a8a;      /* fx-title：深蓝色拖尾 */
+  --fx-sheen: rgba(255, 255, 255, 0.70);  /* fx-text：白光强度（浅色底） */
   --border: #e5e9f0;
   --nav-bg: rgba(255, 255, 255, 0.85);
   --badge-bg: #eef1fb;
@@ -59,6 +62,9 @@
   --text-muted: #a8b1c4;
   --accent: #6d8df5;
   --accent-dark: #8aa4f8;
+  --accent-soft: #c3cfff;
+  --fx-trail: #8fb0ff;
+  --fx-sheen: rgba(255, 255, 255, 0.95);  /* 深色底需要更亮的白光 */
   --border: #2b3140;
   --nav-bg: rgba(15, 17, 23, 0.85);
   --badge-bg: rgba(109, 141, 245, 0.15);
@@ -806,6 +812,174 @@ body {
   opacity: 0.8;
 }
 
+/* ============================================================
+   文字动效 A：循环渐变色 + 白光流动（.fx-text）
+   - 颜色：本身颜色 → 较浅颜色 → 本身颜色，无缝循环
+   - 白光：一道细亮带始终由左向右掠过
+   做法：用 @property 注册两个可被动画的变量，
+   让 background-image 里的渐变参数逐帧变化，
+   这样两个动画互不冲突，各自独立循环。
+   不支持 @property 的浏览器会退化为静止单色，不影响阅读。
+   ============================================================ */
+
+@property --fx-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #3b5bdb;
+}
+
+@property --fx-sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -25%;
+}
+
+.fx-text {
+  --fx-base: var(--accent);        /* 默认：强调色 */
+  --fx-tint: var(--fx-base);       /* 动画中间值，先与底色一致 */
+  --fx-sweep: -25%;
+
+  /* 用 90deg：渐变轴线长度正好等于元素宽度，百分比才是「整行」
+     （斜角渐变时轴线只有 127px，光带扫不满长文本） */
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--fx-sweep) - 11%),
+      var(--fx-sheen) var(--fx-sweep),
+      transparent calc(var(--fx-sweep) + 11%)
+    ),
+    linear-gradient(
+      90deg,
+      var(--fx-base) 0%,
+      var(--fx-tint) 50%,
+      var(--fx-base) 100%
+    );
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%;
+}
+
+/* 只有真正支持文字裁剪时才把文字变透明（否则会整段消失） */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fx-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+      fx-sweep-run 3.6s linear infinite,
+      fx-tint-loop 4.6s ease-in-out infinite;
+  }
+}
+
+/* 正文深色文字（经历 / 项目 / 证书标题） */
+.fx-body { --fx-base: var(--text); }
+
+/* 强调色文字（Hero 角色、状态徽章、数据板数字） */
+.fx-accent { --fx-base: var(--accent); }
+
+/* 白光由左向右循环流动 */
+@keyframes fx-sweep-run {
+  0%   { --fx-sweep: -25%; }
+  100% { --fx-sweep: 125%; }
+}
+
+/* 颜色：本色 → 浅色 → 本色 */
+@keyframes fx-tint-loop {
+  0%,
+  100% { --fx-tint: var(--fx-base); }
+  50%  { --fx-tint: color-mix(in srgb, var(--fx-base) 42%, white); }
+}
+
+/* 暗色模式：往白里混合会过曝，改成提亮 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  :root[data-theme="dark"] .fx-text {
+    animation:
+      fx-sweep-run 3.6s linear infinite,
+      fx-tint-loop-dark 4.6s ease-in-out infinite;
+  }
+}
+
+@keyframes fx-tint-loop-dark {
+  0%,
+  100% { --fx-tint: var(--fx-base); }
+  50%  { --fx-tint: color-mix(in srgb, var(--fx-base) 55%, #ffffff); }
+}
+
+/* ============================================================
+   文字动效 B：大标题的深蓝色拖尾描边（.fx-title）
+   - 一道细的深蓝色光带沿长方形顺时针循环跑动
+   - 标题右侧配一个对应图标
+   做法：conic-gradient 画一道带衰减的弧，用 mask 裁成 1.5px 边框，
+   再让渐变角度旋转。
+   ============================================================ */
+
+@property --fx-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.fx-title {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px 7px 13px;
+  margin-left: -7px;
+  border-radius: 9px;
+}
+
+.fx-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;              /* 描边粗细 = 光带粗细 */
+  background: conic-gradient(
+    from var(--fx-angle),
+    transparent 0deg 218deg,
+    color-mix(in srgb, var(--fx-trail) 22%, transparent) 262deg,
+    color-mix(in srgb, var(--fx-trail) 62%, transparent) 306deg,
+    var(--fx-trail) 344deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: fx-orbit 4.2s linear infinite;
+  pointer-events: none;
+}
+
+/* 顺时针绕行 */
+@keyframes fx-orbit {
+  from { --fx-angle: 0deg; }
+  to   { --fx-angle: 360deg; }
+}
+
+.fx-title-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+/* 标题编号在描边框内时略微收紧 */
+.fx-title .section-num {
+  font-size: 0.95rem;
+  margin-right: 0;
+}
+
 /* ---------- 克制的滚动淡入 ---------- */
 .reveal {
   opacity: 0;
@@ -824,6 +998,10 @@ body {
   html { scroll-behavior: auto; }
   .hero { animation: none; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .fx-text { animation: none !important; background-image: none; }
+  .fx-text,
+  .fx-text .stat-value { color: var(--fx-base) !important; -webkit-text-fill-color: currentColor !important; }
+  .fx-title::before { animation: none !important; opacity: 0; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 

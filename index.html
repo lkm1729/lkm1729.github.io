@@ -26,7 +26,7 @@
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=19" />
+  <link rel="stylesheet" href="style.css?v=20" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 </head>
 <body>
@@ -63,7 +63,7 @@
       <div class="avatar" id="avatar"></div>
       <h1 class="hero-name" id="heroName"></h1>
       <p class="hero-tagline" id="heroTagline"></p>
-      <p class="hero-role" id="heroRole"></p>
+      <p class="hero-role fx-text fx-accent" id="heroRole"></p>
       <p class="hero-location" id="heroLocation"></p>
       <div class="hero-badge" id="heroBadge"></div>
       <div class="hero-actions">
@@ -74,7 +74,7 @@
 
     <!-- About -->
     <section class="section" id="about">
-      <h2 class="section-title"><span class="section-num">01</span>About</h2>
+      <h2 class="section-title"><span class="fx-title"><span class="section-num">01</span>About<svg class="fx-title-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6"/></svg></span></h2>
       <p class="about-text" id="aboutText"></p>
       <div class="stats" id="statsRow"></div>
       <div class="edu-card" id="eduCard"></div>
@@ -82,32 +82,32 @@
 
     <!-- Experience -->
     <section class="section" id="experience">
-      <h2 class="section-title"><span class="section-num">02</span>Experience</h2>
+      <h2 class="section-title"><span class="fx-title"><span class="section-num">02</span>Experience<svg class="fx-title-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7.5" width="19" height="13" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M2.5 12.5h19"/></svg></span></h2>
       <div class="timeline" id="timeline"></div>
     </section>
 
     <!-- Projects -->
     <section class="section" id="projects">
-      <h2 class="section-title"><span class="section-num">03</span>Projects</h2>
+      <h2 class="section-title"><span class="fx-title"><span class="section-num">03</span>Projects<svg class="fx-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h5.5l2 2.2H21v9.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7.5V5.7a2 2 0 0 1 2-2h3.4l1.8 2"/></svg></span></h2>
       <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
     <!-- Skills -->
     <section class="section" id="skills">
-      <h2 class="section-title"><span class="section-num">04</span>Skills</h2>
+      <h2 class="section-title"><span class="fx-title"><span class="section-num">04</span>Skills<svg class="fx-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 14h6.2l-.7 7.5L19.5 10h-6.2z"/></svg></span></h2>
       <div id="skillsBox"></div>
       <div class="languages" id="languages"></div>
     </section>
 
     <!-- Certifications -->
     <section class="section" id="certifications">
-      <h2 class="section-title"><span class="section-num">05</span>Certifications</h2>
+      <h2 class="section-title"><span class="fx-title"><span class="section-num">05</span>Certifications<svg class="fx-title-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.6"/><path d="M8.4 13.6 7.2 21.5l4.8-2.7 4.8 2.7-1.2-7.9"/></svg></span></h2>
       <div class="cert-grid" id="certGrid"></div>
     </section>
 
     <!-- Contact -->
     <section class="section" id="contact">
-      <h2 class="section-title"><span class="section-num">06</span>Contact</h2>
+      <h2 class="section-title"><span class="fx-title"><span class="section-num">06</span>Contact<svg class="fx-title-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.4 6.4 8.6 6.2 8.6-6.2"/></svg></span></h2>
       <p class="contact-note">Feel free to reach out — I'd love to hear from you!</p>
       <div class="contact-links" id="contactLinks"></div>
     </section>
@@ -126,7 +126,7 @@
   </button>
 
   <!-- 内容数据文件：所有文字都在 data.js 里修改 -->
-  <script src="data.js?v=19"></script>
+  <script src="data.js?v=20"></script>
   <script>
     const D = siteData;
 
@@ -152,7 +152,7 @@
     document.getElementById('heroRole').textContent = D.role;
     document.getElementById('heroLocation').textContent = '📍 ' + D.location;
     const heroBadge = document.getElementById('heroBadge');
-    if (D.statusBadge) heroBadge.textContent = D.statusBadge;
+    if (D.statusBadge) heroBadge.innerHTML = '<span class="fx-text fx-accent">' + esc(D.statusBadge) + '</span>';
 
     const avatarBox = document.getElementById('avatar');
     if (D.avatar) {
@@ -171,7 +171,7 @@
     (D.stats || []).forEach((s) => {
       statsRow.innerHTML +=
         '<div class="stat">' +
-          '<span class="stat-value">' + esc(s.value) + '</span>' +
+          '<span class="stat-value fx-text fx-accent">' + esc(s.value) + '</span>' +
           '<span class="stat-label">' + esc(s.label) + '</span>' +
         '</div>';
     });
@@ -196,7 +196,7 @@
           '<div class="tl-dot"></div>' +
           '<div class="tl-card">' +
             '<div class="tl-head">' +
-              '<h3>' + esc(xp.title) + '</h3>' +
+              '<h3 class="fx-text fx-body">' + esc(xp.title) + '</h3>' +
               '<span class="badge">' + esc(xp.period) + '</span>' +
             '</div>' +
             '<p class="tl-company">' + esc(xp.company) + ' · ' + esc(xp.location) + '</p>' +
@@ -218,7 +218,7 @@
         ? '<ul class="project-details">' + p.details.map((d) => '<li>' + esc(d) + '</li>').join('') + '</ul>'
         : '';
       const inner =
-          '<h3 title="' + esc(p.fullTitle || p.title) + '">' + esc(p.title) + '</h3>' +
+          '<h3 class="fx-text fx-body" title="' + esc(p.fullTitle || p.title) + '">' + esc(p.title) + '</h3>' +
           '<p class="project-tag">' + esc(p.tag) + langBadge(p) + '</p>' +
           '<p class="project-desc">' + esc(p.desc) + '</p>' +
           detailList;
@@ -256,7 +256,7 @@
     (D.certifications || []).forEach((c) => {
       certGrid.innerHTML +=
         '<div class="cert-item">' +
-          '<span class="cert-name">' + esc(c.name) + '</span>' +
+          '<span class="cert-name fx-text fx-body">' + esc(c.name) + '</span>' +
           '<span class="cert-meta">' + esc(c.org) + ' · ' + esc(c.date) + '</span>' +
         '</div>';
     });
