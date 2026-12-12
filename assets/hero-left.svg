@@ -11,7 +11,6 @@
 @keyframes draw{to{stroke-dashoffset:0}}
 .fdot{fill:currentColor;stroke:none;opacity:0;animation:fade .5s ease var(--d,0ms) both}
 @keyframes fade{to{opacity:1}}
-.arm,.nod{transform-box:fill-box;transform-origin:0 0}
 .nod{animation:nod 4.4s ease-in-out infinite}
 @keyframes nod{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.4deg)}}.code{stroke-width:2.9;stroke-linecap:butt;stroke-dasharray:1.02;stroke-dashoffset:1.02}
 .c0{animation:l0 7.6s linear infinite}
