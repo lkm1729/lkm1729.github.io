@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" width="320" height="360" role="img" aria-label="Stick-figure programmer typing at a desk">
+<title>Stick-figure programmer typing at a desk</title>
+<style>svg{color:#000}
+*{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.thick{stroke-width:4}
+.ln{stroke-width:2.1}
+.hair{stroke-width:1.5}
+.g{stroke-width:1.8;opacity:.45}
+.d{stroke-dasharray:1.02;stroke-dashoffset:1.02;animation:draw .9s cubic-bezier(.5,0,.2,1) var(--d,0ms) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fdot{fill:currentColor;stroke:none;opacity:0;animation:fade .5s ease var(--d,0ms) both}
+@keyframes fade{to{opacity:1}}
+.arm,.nod{transform-box:fill-box;transform-origin:0 0}
+.nod{animation:nod 4.4s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.4deg)}}.code{stroke-width:2.9;stroke-linecap:butt;stroke-dasharray:1.02;stroke-dashoffset:1.02}
+.c0{animation:l0 7.6s linear infinite}
+@keyframes l0{0%,6.579%{stroke-dashoffset:1.02}12.149%,84.211%{stroke-dashoffset:0}87.5%,100%{stroke-dashoffset:1.02}}
+.c1{animation:l1 7.6s linear infinite}
+@keyframes l1{0%,15.044%{stroke-dashoffset:1.02}22.193%,84.211%{stroke-dashoffset:0}87.5%,100%{stroke-dashoffset:1.02}}
+.c2{animation:l2 7.6s linear infinite}
+@keyframes l2{0%,25.088%{stroke-dashoffset:1.02}31.711%,84.211%{stroke-dashoffset:0}87.5%,100%{stroke-dashoffset:1.02}}
+.c3{animation:l3 7.6s linear infinite}
+@keyframes l3{0%,34.605%{stroke-dashoffset:1.02}42.281%,84.211%{stroke-dashoffset:0}87.5%,100%{stroke-dashoffset:1.02}}
+.curW{opacity:0;animation:fade .4s ease 1.3s both}
+.curT{animation:cur 7.6s linear infinite}
+@keyframes cur{0%,6.579%{transform:translate(0px,0px)}12.149%,15.044%{transform:translate(26px,0px)}15.054%{transform:translate(0px,12px)}22.193%,25.088%{transform:translate(44px,12px)}25.098000000000003%{transform:translate(0px,24px)}31.711%,34.605%{transform:translate(38px,24px)}34.614999999999995%{transform:translate(0px,36px)}42.281%,84.211%{transform:translate(50px,36px)}87.5%,100%{transform:translate(0px,0px)}}
+.cur{fill:currentColor;stroke:none;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.arm{animation:armL 7.6s linear infinite}
+@keyframes armL{0%,6.579%{transform:rotate(0deg)}8.026%{transform:rotate(3.6deg)}9.474%{transform:rotate(0deg)}10.921%{transform:rotate(3.6deg)}12.149%{transform:rotate(0deg)}16.491%{transform:rotate(3.6deg)}17.939%{transform:rotate(0deg)}19.386%{transform:rotate(3.6deg)}20.833%{transform:rotate(0deg)}22.193%{transform:rotate(0deg)}26.535%{transform:rotate(3.6deg)}27.982%{transform:rotate(0deg)}29.43%{transform:rotate(3.6deg)}30.877%{transform:rotate(0deg)}31.711%{transform:rotate(0deg)}36.053%{transform:rotate(3.6deg)}37.5%{transform:rotate(0deg)}38.947%{transform:rotate(3.6deg)}40.395%{transform:rotate(0deg)}41.842%{transform:rotate(3.6deg)}42.281%{transform:rotate(0deg)}100%{transform:rotate(0deg)}}
+.sym{font:700 13px ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;fill:currentColor;stroke:none;text-anchor:middle}
+.symF{animation:sym 3.8s ease-in-out infinite}
+.sym.s2 .symF{animation-delay:1.9s}
+@keyframes sym{0%{opacity:0;transform:translateY(6px)}22%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translateY(-13px)}}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important}
+.d,.code{stroke-dashoffset:0}
+.fdot,.curW,.atomF{opacity:1}
+.cur{opacity:1}
+.sym .symF{opacity:.75}
+.scan{opacity:0}
+}</style>
+<g transform="translate(-70 -49.6) scale(1.15)">
+<path class="d g" d="M80 331 L320 331" pathLength="1" style="--d:450ms"/>
+<path class="d thick" d="M106 150 V250 H164" pathLength="1" style="--d:480ms"/>
+<path class="d" d="M148 250 L136 314" pathLength="1" style="--d:510ms"/>
+<path class="d thick" d="M118 317 L154 317" pathLength="1" style="--d:540ms"/>
+<path class="d ln" d="M115.5 324.5 A5.5 5.5 0 1 0 126.5 324.5 A5.5 5.5 0 1 0 115.5 324.5 Z" pathLength="1" style="--d:570ms"/>
+<path class="d ln" d="M145.5 324.5 A5.5 5.5 0 1 0 156.5 324.5 A5.5 5.5 0 1 0 145.5 324.5 Z" pathLength="1" style="--d:600ms"/>
+<path class="d" d="M171 196 H303 A3 3 0 0 1 306 199 V201 A3 3 0 0 1 303 204 H171 A3 3 0 0 1 168 201 V199 A3 3 0 0 1 171 196 Z" pathLength="1" style="--d:630ms"/>
+<path class="d ln" d="M296 204 L296 329" pathLength="1" style="--d:660ms"/>
+<path class="d" d="M220 78 H286 A6 6 0 0 1 292 84 V128 A6 6 0 0 1 286 134 H220 A6 6 0 0 1 214 128 V84 A6 6 0 0 1 220 78 Z" pathLength="1" style="--d:690ms"/>
+<path class="d" d="M253 134 L253 194" pathLength="1" style="--d:720ms"/>
+<path class="d thick" d="M241 196 L265 196" pathLength="1" style="--d:750ms"/>
+<path class="d ln" d="M181 186 H231 A3 3 0 0 1 234 189 V189 A3 3 0 0 1 231 192 H181 A3 3 0 0 1 178 189 V189 A3 3 0 0 1 181 186 Z" pathLength="1" style="--d:780ms"/>
+<path class="d" d="M136 122 L124 246" pathLength="1" style="--d:810ms"/>
+<path class="d" d="M124 246 L186 244" pathLength="1" style="--d:840ms"/>
+<path class="d" d="M186 244 L178 328" pathLength="1" style="--d:870ms"/>
+<path class="d" d="M172 328 L200 328" pathLength="1" style="--d:900ms"/>
+<path class="d" d="M137 134 L150 172" pathLength="1" style="--d:930ms"/>
+<g transform="translate(150 172)"><g class="arm"><g transform="translate(-150 -172)">
+<path class="d" d="M150 172 L186 183" pathLength="1" style="--d:960ms"/>
+<circle class="fdot" cx="190" cy="184" r="5.5" style="--d:990ms"/>
+</g></g></g>
+<path class="d ln" d="M136 120 L136 124" pathLength="1" style="--d:1020ms"/>
+<g transform="translate(136 122)"><g class="nod"><g transform="translate(-136 -122)">
+<path class="d" d="M112 96 A24 24 0 1 0 160 96 A24 24 0 1 0 112 96 Z" pathLength="1" style="--d:1050ms"/>
+<path class="d ln" d="M112 93 L142 93" pathLength="1" style="--d:1080ms"/>
+<path class="d ln" d="M146 85 H156 A4 4 0 0 1 160 89 V96 A4 4 0 0 1 156 100 H146 A4 4 0 0 1 142 96 V89 A4 4 0 0 1 146 85 Z" pathLength="1" style="--d:1110ms"/>
+<circle class="fdot" cx="151" cy="92.5" r="2.3" style="--d:1140ms"/>
+<path class="d ln" d="M144 106 Q148 110.5 153 106" pathLength="1" style="--d:1170ms"/>
+</g></g></g>
+<path class="code c0" d="M224 92 h26" pathLength="1"/>
+<path class="code c1" d="M224 104 h44" pathLength="1"/>
+<path class="code c2" d="M224 116 h18 M250 116 h20" pathLength="1"/>
+<path class="code c3" d="M224 128 h34 M266 128 h16" pathLength="1"/>
+<circle class="fdot" cx="285" cy="127" r="1.8" style="--d:1200ms"/>
+<g class="curW"><g class="curT"><rect class="cur" x="222.6" y="85" width="3.4" height="9"/></g></g>
+<g class="sym"><g class="symF"><text x="232" y="66">&lt;/&gt;</text></g></g>
+<g class="sym s2"><g class="symF"><text x="284" y="60">{ }</text></g></g>
+</g>
+</svg>

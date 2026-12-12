@@ -1302,86 +1302,20 @@ body.lightbox-open { overflow: hidden; }
   body { background-attachment: scroll; }
 }
 
-/* ===================== Hero 两侧线稿动画 ===================== */
+/* ===================== Hero 两侧火柴人（外链 SVG，自带动画） ===================== */
 .hero { position: relative; isolation: isolate; }
 .hero-art {
   --art-w: clamp(184px, calc(50vw - 328px), 400px);
   position: absolute;
   bottom: 110px;
   width: var(--art-w);
-  color: var(--text);
   pointer-events: none;
   user-select: none;
   z-index: -1;
 }
 .hero-art.left { left: calc(50% - 312px - var(--art-w)); }
 .hero-art.right { right: calc(50% - 312px - var(--art-w)); }
-.hero-svg {
-  display: block; width: 100%; height: auto; overflow: visible;
-  fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
-}
-.hero-svg .lt { stroke-width: 1.45; }
-.hero-svg .lf { stroke-width: 1.3; opacity: 0.5; }
-.hero-svg .fl { fill: currentColor; stroke: none; }
-.hero-svg .fr { stroke-width: 2.6; }
-.hero-svg .code { stroke-width: 2.7; stroke-linecap: butt; stroke-dasharray: 1.02; stroke-dashoffset: 1.02; }
-.hero-svg .pa-cursor { fill: currentColor; stroke: none; }
-.hero-svg .pa-sym { font: 600 12px ui-monospace, "Cascadia Mono", Consolas, monospace; fill: currentColor; stroke: none; }
-.hero-svg .ph-lat { stroke-width: 1.1; opacity: 0.8; }
-.hero-svg .ph-scanline { stroke-width: 1.4; }
-.hero-svg .ph-atom ellipse { stroke-width: 1.5; }
-
-/* 入场：线条描画 */
-.hero-svg .d { stroke-dasharray: 1.02; stroke-dashoffset: 1.02; }
-.hero-svg .fd { opacity: 0; transition: opacity 0.6s ease; transition-delay: calc(var(--fd, 1400) * 1ms); }
-.hero-art.in .d { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(0.5, 0, 0.2, 1); transition-delay: calc(var(--d, 0) * 1ms + 250ms); }
-.hero-art.in .fd { opacity: 1; }
-.hero-art.in .fl.fd { opacity: 1; }
-
-/* 循环动画 */
-.hero-svg .pa-cursor { animation: caretBlink 1.05s steps(1) infinite; }
-.hero-art.typing .pa-hand.h1 { animation: handBob 0.25s ease-in-out infinite alternate; }
-.hero-art.typing .pa-hand.h2 { animation: handBob 0.25s ease-in-out infinite alternate-reverse; }
-.hero-svg .pa-sym { animation: symFloat 3.6s ease-in-out infinite; }
-.hero-svg .pa-sym.s2 { animation-delay: 1.8s; }
-.hero-svg .pa-head { animation: headNod 4.2s ease-in-out infinite; }
-.hero-svg .ph-knob.k1 { animation: knobSlow 5.2s ease-in-out infinite; }
-.hero-svg .ph-knob.k2 { animation: knobTurn 1.9s ease-in-out infinite; }
-.hero-svg .ph-head { animation: headNod 3.6s ease-in-out infinite; }
-.hero-svg .ph-scan { animation: scanY 3.4s ease-in-out infinite alternate; }
-.hero-svg .ph-scanline { animation: scanY 3.4s ease-in-out infinite alternate; }
-.hero-svg .ph-led { animation: ledBlink 1.3s ease-in-out infinite; }
-.hero-svg .ph-rec { animation: ledBlink 2.1s steps(1) infinite; }
-.hero-svg .ph-atom { animation: atomFloat 3.8s ease-in-out infinite; }
-.hero-svg .ph-atom.a2 { animation-delay: 1.9s; }
-.hero-svg .ph-lat { animation: latGlow 3.4s ease-in-out infinite alternate; }
-.hero-art.wipe .code { opacity: 0; transition: opacity 0.4s ease; }
-.hero-art.off * { animation-play-state: paused !important; }
-
-@keyframes caretBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
-@keyframes handBob { from { transform: translateY(0); } to { transform: translateY(-2.3px); } }
-@keyframes symFloat { 0% { transform: translateY(5px); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-13px); opacity: 0; } }
-@keyframes headNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.4deg); } }
-@keyframes knobTurn { 0%, 100% { transform: rotate(-42deg); } 50% { transform: rotate(40deg); } }
-@keyframes knobSlow { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
-@keyframes scanY { from { transform: translateY(0); } to { transform: translateY(31px); } }
-@keyframes ledBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
-@keyframes atomFloat { 0% { transform: translateY(6px) scale(0.9); opacity: 0; } 22% { opacity: 1; } 72% { opacity: 1; } 100% { transform: translateY(-15px) scale(1.05); opacity: 0; } }
-@keyframes latGlow { from { opacity: 0.55; } to { opacity: 0.95; } }
-
-@media (max-width: 1199px) {
-  .hero-art { bottom: 170px; }
-  .hero-svg { stroke-width: 2.5; }
-  .hero-svg .lt { stroke-width: 1.75; }
-  .hero-svg .lf { stroke-width: 1.5; }
-}
+.hero-svg { display: block; width: 100%; height: auto; }
+:root[data-theme="dark"] .hero-svg { filter: invert(1) brightness(0.92); }
+@media (max-width: 1199px) { .hero-art { bottom: 170px; } }
 @media (max-width: 999px) { .hero-art { display: none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-svg * { animation: none !important; transition: none !important; }
-  .hero-svg .d, .hero-svg .code { stroke-dashoffset: 0 !important; }
-  .hero-svg .fd, .hero-svg .fl.fd { opacity: 1 !important; }
-  .hero-svg .pa-cursor { opacity: 1; }
-  .hero-svg .pa-sym, .hero-svg .ph-atom { opacity: 0.75; }
-  .hero-svg .ph-scan { opacity: 0; }
-}
