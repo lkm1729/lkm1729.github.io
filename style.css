@@ -1319,3 +1319,51 @@ body.lightbox-open { overflow: hidden; }
 :root[data-theme="dark"] .hero-svg { filter: invert(1) brightness(0.92); }
 @media (max-width: 1199px) { .hero-art { bottom: 170px; } }
 @media (max-width: 999px) { .hero-art { display: none; } }
+
+/* ===================== 自我介绍短片（Hero 与 About 之间） ===================== */
+.intro-video {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+}
+
+.intro-video-frame {
+  position: relative;
+  margin: 0;
+  border-radius: calc(var(--radius) + 4px);
+  padding: 10px;
+  background-image:
+    var(--glass-noise),
+    radial-gradient(150% 130% at var(--gx, 26%) var(--gy, -32%),
+      var(--glass-glow) 0%, rgba(255, 255, 255, 0) 58%),
+    var(--glass-fill);
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-size: 160px 160px, auto, auto;
+  background-blend-mode: soft-light, normal, normal;
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.intro-video-frame:hover {
+  box-shadow: var(--glass-shadow-hover), var(--glass-inner);
+  border-color: var(--glass-line-hover);
+}
+
+.intro-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: #0b1020;
+  box-shadow: 0 14px 34px rgba(10, 16, 36, 0.28);
+}
+
+@media (max-width: 640px) {
+  .intro-video { padding: 8px 12px 40px; }
+  .intro-video-frame { padding: 6px; border-radius: calc(var(--radius) + 2px); }
+  .intro-video-player { border-radius: 10px; }
+}

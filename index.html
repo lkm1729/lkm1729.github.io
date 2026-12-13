@@ -26,7 +26,7 @@
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="style.css?v=26" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 </head>
 <body>
@@ -72,6 +72,24 @@
         <a class="btn btn-primary" href="#contact">Get in touch</a>
         <a class="btn btn-ghost" href="#projects">View projects</a>
       </div>
+    </section>
+
+    <!-- 自我介绍短片 -->
+    <section class="intro-video" id="intro" aria-label="Self-introduction video">
+      <figure class="intro-video-frame">
+        <video
+          class="intro-video-player"
+          src="assets/davis-lau-intro-720p.mp4"
+          poster="assets/davis-lau-intro-poster.jpg"
+          controls
+          playsinline
+          preload="metadata"
+          width="1280"
+          height="720"
+        >
+          你的浏览器不支持 HTML5 视频，<a href="assets/davis-lau-intro-720p.mp4">点此下载</a>观看。
+        </video>
+      </figure>
     </section>
 
     <!-- About -->
